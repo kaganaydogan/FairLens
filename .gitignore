@@ -1,0 +1,11 @@
+.venv/
+.env
+.env.*
+data/
+__pycache__/
+*.py[cod]
+.cache/
+.vscode/
+.idea/
+*.xlsx
+
