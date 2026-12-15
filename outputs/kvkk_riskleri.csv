@@ -1,0 +1,6 @@
+Sütun,Olası veri niteliği,Risk,Önlem,Dayanak
+Yaş (age),Kişi belirlenebiliyorsa kişisel veri,Tam yaş ve meslek birlikte bir kişinin tanınmasını kolaylaştırabilir.,Yaşa göre rapor gerekirse yaş aralıkları kullan ve küçük grupları birleştir.,6698 sayılı Kanun m. 3 ve 4
+Meslek (occupation),Kişi belirlenebiliyorsa kişisel veri,Nadir bir meslek başka kayıtlarla eşleştirilerek kişinin gelir sınıfını açığa çıkarabilir.,Meslek ve gelir eşleşmelerini kişi bazında yayımlama. Ham dosyaya erişimi sınırla.,6698 sayılı Kanun m. 3 ve 12
+Cinsiyet (sex),Kişi belirlenebiliyorsa kişisel veri,Cinsiyetin tahminde kullanılması bir grubun yüksek gelirli üyelerinin daha sık gözden kaçmasına katkıda bulunabilir.,Cinsiyetli ve cinsiyetsiz modelleri aynı test grubunda karşılaştır. Grup hata oranlarını birlikte raporla.,6698 sayılı Kanun m. 3 ve 4
+Gelir sınıfı (income),Kişi belirlenebiliyorsa kişisel veri,Gerçek veya tahmin edilen gelir sınıfının paylaşılması kişinin mali durumu hakkında bilgi verebilir.,Kişi bazlı etiket ve tahminleri dışa aktarma. Yalnızca toplu ölçüleri paylaş.,6698 sayılı Kanun m. 3 ve 12
+Irk (race),Kişi belirlenebiliyorsa özel nitelikli kişisel veri,Irk bilgisinin gelirle eşleştirilmesi ayrımcı profillemeye yol açabilir.,Bu analiz için gerekmeyen sütunu okuma aşamasında dışarıda bırak ve ham arşivi paylaşma.,6698 sayılı Kanun m. 4 ve 6

@@ -35,7 +35,7 @@ Her iki model de aynı 16.281 test kaydında 0,50 eşiğiyle değerlendirildi. Y
 | Cinsiyet dahil | %80,73 | %91,69 | %52,24 | 39,45 yüzde puan |
 | Cinsiyet hariç | %79,58 | %70,51 | %61,58 | 8,93 yüzde puan |
 
-İlk model kadınlarda %89,08 doğruluğa ulaştı ancak yüksek gelirli 590 kadından yalnızca 49'unu buldu. Cinsiyet çıkarıldığında bu sayı 174'e yükseldi. Aynı değişiklikle yüksek gelirli erkeklerde kaçırılan kişi sayısı 1.701'den 2.005'e çıktı. Gruplar arasındaki farkın azalması her iki grubun da daha iyi sonuç aldığı anlamına gelmiyor.
+İlk model kadınlarda %89,08 doğruluğa ulaştı ancak yüksek gelirli 590 kadından yalnızca 49'unu buldu. Cinsiyet girdisi çıkarıldığında bu sayı 174'e yükseldi. Aynı deneyde kaçırılan yüksek gelirli erkek sayısı 1.701'den 2.005'e çıktı. Böylece FNR farkı 39,45'ten 8,93 yüzde puana inerken toplam kaçırılan kişi sayısı 2.242'den 2.421'e yükseldi. Meslek ve çalışma saati gibi girdiler cinsiyetle ilişkili olabileceği için gruplar arasında hâlâ fark görülebilir. Bu deney farkın nedenini tek başına göstermez.
 
 ![Gruplara göre hata oranları](outputs/hata_oranlari.png)
 
@@ -43,9 +43,16 @@ Her iki model de aynı 16.281 test kaydında 0,50 eşiğiyle değerlendirildi. Y
 
 Eşiği değiştirmek için `.\.venv\Scripts\python.exe main.py --esik 0.7` çalıştırılır. 0,50 dışındaki denemeler `.cache/deneme/` klasörüne yazılır.
 
+## KVKK risk değerlendirmesi
+
+[Beş satırlık risk tablosu](outputs/kvkk_riskleri.csv), bir finans uygulamasında kayıtların doğrudan veya başka bilgilerle birlikte gerçek bir kişiyle ilişkilendirilebildiği senaryoyu ele alır. Tablodaki önlemler bu senaryo için önerilerdir. Tablo elle hazırlanmıştır ve karar eşiğinden bağımsızdır.
+
+Yaş, meslek, cinsiyet ve gelir sınıfı bu koşulda kişisel veridir. Kanun’un 6. maddesi ırkı özel nitelikli veri olarak sayar. Adult’taki cinsiyet alanı (`sex`) kadın ve erkek kategorilerini içerir. Bu alanı 6. maddede geçen cinsel hayat bilgisinden ayrı değerlendirdim. Kaynak arşivdeki ırk sütunu (`race`) her iki deneyde de veri okunurken dışarıda bırakılır.
+
+Değerlendirmede kişisel veri tanımı, amaçla sınırlılık, özel nitelikli veriler ve veri güvenliği için [6698 sayılı Kanun’un 3, 4, 6 ve 12. maddelerini](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf), dolaylı tanınma riski için [Kurulun 2024/275 sayılı kararını](https://www.kvkk.gov.tr/Icerik/8862/2024-275) ve [Kurumun 6. madde değişikliğine ilişkin açıklamasını](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/4eba766b-7425-4cd4-97f5-cb09c4cf4ef9.pdf) esas aldım.
+
 ## Sınırlılıklar
 
 - 1994 ABD verileri günümüz Türkiye'sindeki gelir dağılımını temsil etmez.
 - Cinsiyet analizi kaynaktaki iki kategoriyle sınırlıdır. Yüksek gelirli örnek sayıları gruplarda farklıdır.
-- Meslek ve çalışma saati gibi değişkenler cinsiyetle ilişkili olabilir. Ölçülen fark tek başına ayrımcılığın nedenini göstermez.
 - Veri setinde kredi geri ödemesi bilgisi yoktur. Sonuçlar kredi onayı amacıyla kullanılamaz.
