@@ -65,6 +65,12 @@ Yaş, meslek, cinsiyet ve gelir sınıfı bu koşulda kişisel veridir. Kanun’
 
 Değerlendirmede kişisel veri tanımı, amaçla sınırlılık, özel nitelikli veriler ve veri güvenliği için [6698 sayılı Kanun’un 3, 4, 6 ve 12. maddelerini](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf), dolaylı tanınma riski için [Kurulun 2024/275 sayılı kararını](https://www.kvkk.gov.tr/Icerik/8862/2024-275) ve [Kurumun 6. madde değişikliğine ilişkin açıklamasını](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/4eba766b-7425-4cd4-97f5-cb09c4cf4ef9.pdf) esas aldım.
 
+## Güncel araştırma | Tek bir ölçü neyi gizleyebilir?
+
+Chen ve Binnewies, üretken dil modellerinde cinsiyet önyargısını incelerken genel puandaki iyileşmenin bazı özelliklere ilişkin kalıpyargıları gizleyebildiğini gösterdi. FairLens’te benzer bir ölçüm sorununu iki grubun hata oranlarında görebiliriz. 0,50 eşiğinde cinsiyet girdisi çıkarılınca kadınlarda kaçırma oranı %91,69’dan %70,51’e indi, erkeklerde ise %52,24’ten %61,58’e çıktı. Yalnızca gruplar arasındaki farkın küçüldüğünü söyleseydik erkeklerdeki artışı gözden kaçırırdık. Bu yüzden panelde iki grubun oranlarıyla birlikte toplam kaçırılan kişi sayısını da gösteriyoruz.
+
+Bob Jinyuan Chen ve Sebastian Binnewies, [Beyond Surface Fairness](https://arxiv.org/abs/2612.10697), arXiv ön baskısı, 7 Aralık 2026.
+
 ## Sınırlılıklar
 
 - 1994 ABD verileri günümüz Türkiye'sindeki gelir dağılımını temsil etmez.

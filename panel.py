@@ -24,6 +24,23 @@ def adet(sayi):
 
 def panel():
     st.set_page_config(page_title="FairLens · Gelir tahmini", layout="wide")
+    st.html("""
+        <style>
+        @media (max-width: 1200px) {
+            [data-testid="stHorizontalBlock"] {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            [data-testid="stColumn"] {
+                width: 100%;
+                flex: auto;
+            }
+        }
+        [data-testid="stMetricValue"] {
+            font-size: clamp(1.4rem, 2.1vw, 2rem);
+        }
+        </style>
+    """)
     baslik, ayar = st.columns([2, 1], vertical_alignment="center")
     baslik.title("FairLens · Gelir tahmini")
     yol = KOK / "data" / "adult.zip"
@@ -41,10 +58,11 @@ def panel():
 
     grafik, ozet = st.columns([2, 1], gap="large")
     with grafik:
-        st.pyplot(grafik_olustur(sonuc))
+        st.pyplot(grafik_olustur(sonuc, panel=True))
         st.caption("FNR, yüksek gelirliler içinde kaçırılanların oranıdır. FPR, diğer kişilerin ne kadarının yanlışlıkla yüksek gelirli sayıldığını gösterir.")
     with ozet:
         st.subheader("Cinsiyet girdisi çıkarılınca")
+        st.caption("Solda cinsiyet dahil, sağda cinsiyet hariç.")
         once = "Cinsiyet dahil"
         sonra = "Cinsiyet hariç"
         st.metric("FNR farkı · Kadın − Erkek (yüzde puan)",

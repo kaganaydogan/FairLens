@@ -95,7 +95,7 @@ def karsilastir(sonuc):
     return fark.add_suffix("_farki_yuzde_puan").reset_index()
 
 
-def grafik_olustur(sonuc):
+def grafik_olustur(sonuc, panel=False):
     os.environ.setdefault("MPLCONFIGDIR", str(KOK / ".cache"))
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter
@@ -115,7 +115,11 @@ def grafik_olustur(sonuc):
         eksen.yaxis.set_major_formatter(PercentFormatter(1))
         eksen.set_title(baslik, fontweight="bold")
         eksen.spines[["top", "right"]].set_visible(False)
-    eksenler[1].legend(frameon=False)
+    if panel:
+        eksenler[1].legend(loc="lower center", bbox_to_anchor=(0.5, 1.10),
+                           ncol=2, frameon=False)
+    else:
+        eksenler[1].legend(frameon=False)
     sekil.suptitle(f"Gelir tahminindeki hata oranları  |  Eşik {sonuc['esik'].iloc[0]:g}", fontsize=15)
     return sekil
 
