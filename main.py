@@ -63,20 +63,30 @@ def metrikler(gercek, tahmin):
     }
 
 
-def analiz(egitim, test, esik):
+def modelleri_egit(egitim, test):
+    return {
+        "Cinsiyet dahil": olasilik_hesapla(egitim, test, True),
+        "Cinsiyet hariç": olasilik_hesapla(egitim, test, False)
+    }
+
+
+def degerlendir(test, olasiliklar, esik):
     gruplar = {
         "Genel": test.index,
         "Kadın": test.index[test["cinsiyet"] == "Female"],
         "Erkek": test.index[test["cinsiyet"] == "Male"]
     }
     satirlar = []
-    for ad, dahil in [("Cinsiyet dahil", True), ("Cinsiyet hariç", False)]:
-        olasilik = olasilik_hesapla(egitim, test, dahil)
+    for ad, olasilik in olasiliklar.items():
         tahmin = pd.Series(olasilik >= esik, index=test.index)
         for grup, indeks in gruplar.items():
             sonuc = metrikler(test.loc[indeks, "gelir"], tahmin.loc[indeks])
             satirlar.append({"model": ad, "grup": grup, "esik": esik, **sonuc})
     return pd.DataFrame(satirlar)
+
+
+def analiz(egitim, test, esik):
+    return degerlendir(test, modelleri_egit(egitim, test), esik)
 
 
 def karsilastir(sonuc):
@@ -85,7 +95,7 @@ def karsilastir(sonuc):
     return fark.add_suffix("_farki_yuzde_puan").reset_index()
 
 
-def grafik_ciz(sonuc, klasor):
+def grafik_olustur(sonuc):
     os.environ.setdefault("MPLCONFIGDIR", str(KOK / ".cache"))
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter
@@ -107,7 +117,11 @@ def grafik_ciz(sonuc, klasor):
         eksen.spines[["top", "right"]].set_visible(False)
     eksenler[1].legend(frameon=False)
     sekil.suptitle(f"Gelir tahminindeki hata oranları  |  Eşik {sonuc['esik'].iloc[0]:g}", fontsize=15)
-    sekil.savefig(klasor / "hata_oranlari.png", dpi=150)
+    return sekil
+
+
+def grafik_ciz(sonuc, klasor):
+    grafik_olustur(sonuc).savefig(klasor / "hata_oranlari.png", dpi=150)
 
 
 def main():

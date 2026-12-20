@@ -24,7 +24,21 @@ Ortam hazırsa yalnızca aşağıdaki komutlar yeterli. Veri arşivi indirildikt
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
+## Etkileşimli panel
+
+Proje klasöründe bağımlılıkları kurduktan sonra paneli başlatın.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run panel.py --server.address 127.0.0.1
+```
+
+Tarayıcıda [yerel paneli](http://127.0.0.1:8501) açın. Okların solunda cinsiyet girdisini kullanan modelin, sağında bu girdiyi çıkaran modelin sonuçları yer alır. Eşiği 0,50’den 0,70’e taşıyıp “Grup bazında sonuçlar” tablosunda kaçırılan kişi sayısını ve yanlış pozitifleri karşılaştırın.
+
+Panel eşik değiştiğinde aynı tahmin olasılıklarını kullanır. Sonuçları yalnızca ekranda gösterir. Sunucuyu durdurmak için terminalde Ctrl+C tuşlarına basın.
+
 ## Deney
+
+![Veri hazırlığından grup bazlı sonuçlara kadar iki modelin akış şeması](docs/akis_semasi.png)
 
 32.561 eğitim kaydıyla iki lojistik regresyon modeli eğitildi. Yaş, eğitim yılı ve haftalık çalışma saati standartlaştırıldı. Meslek alanındaki eksikler ayrı kategoriye alındı. Kategorik değerler gösterge sütunlarına çevrildi. Dönüşümler yalnızca eğitim verisinden öğrenildi. İkinci modelde cinsiyet sadece test sonuçlarını gruplamak için kullanıldı.
 
