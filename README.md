@@ -32,6 +32,8 @@ Paketler kurulduktan ve veri arşivi indirildikten sonra aşağıdaki komutlar �
 .\.venv\Scripts\python.exe -m unittest -v
 ```
 
+Varsayılan çalıştırma `outputs/` altında üç CSV ve bir PNG üretir. Beşinci dosya olan `kvkk_riskleri.csv` elle hazırlanmıştır. Testler için de veri arşivi gerekir.
+
 ## Etkileşimli panel
 
 Proje klasöründe bağımlılıkları kurduktan sonra paneli başlatın.
@@ -42,11 +44,12 @@ Proje klasöründe bağımlılıkları kurduktan sonra paneli başlatın.
 
 Tarayıcıda [yerel paneli](http://127.0.0.1:8501) açın. Okların solunda cinsiyet girdisini kullanan modelin, sağında bu girdiyi çıkaran modelin sonuçları yer alır. Eşiği 0,50’den 0,70’e taşıyıp “Sonuç tablosu” sekmesinde kaçırılan kişi sayısını ve yanlış pozitifleri karşılaştırın.
 
-Panel eşik değiştiğinde aynı tahmin olasılıklarını kullanır. Sonuçları yalnızca ekranda gösterir. Sunucuyu durdurmak için terminalde Ctrl+C tuşlarına basın.
+Panel eşik değiştiğinde aynı tahmin olasılıklarını kullanır. Seçimler paneldeki sonuçları günceller. CSV indir düğmesi tarayıcıya bir kopya kaydeder. Panel, projenin `outputs/` klasörüne yazmaz. Sunucuyu durdurmak için terminalde Ctrl+C tuşlarına basın.
 
 - **Gruplama** seçeneğiyle cinsiyet ve yaş arasında geçiş yapın. Her iki görünümde de aynı iki model karşılaştırılır.
 - **Karşılaştırma** sekmesinde kaçırma oranı, yanlış pozitif oranı veya doğruluğu seçin. Çubuğun üzerine gelince kişi sayıları görünür. Sağdaki fark, cinsiyet hariç modelin oranından cinsiyet dahil modelin oranı çıkarılarak hesaplanır.
 - **Hata matrisleri** sekmesinde test grubunu seçin. Satırlar gerçek sınıfı, sütunlar tahmini gösterir. TN ve TP doğru tahminleri, FP yanlış yüksek gelir tahminlerini, FN kaçırılan yüksek gelirlileri sayar.
+- **Sonuç tablosu** sekmesinde kişi sayılarını ve yüzde cinsinden oranları karşılaştırın. İndirilen CSV’de aynı oranlar 0–1 aralığındadır.
 - **CSV indir** seçili gruplamanın genel ve grup bazlı sonuçlarını seçili eşikte indirir. Dosyada iki modelin tüm ölçüleri bulunur. Grafik ölçüsü ve matris filtresi dosya kapsamını değiştirmez.
 
 ## Deney
@@ -64,11 +67,13 @@ Her iki model de aynı 16.281 test kaydında 0,50 eşiğiyle değerlendirildi. Y
 
 İlk model kadınlarda %89,08 doğruluğa ulaştı ancak yüksek gelirli 590 kadından yalnızca 49'unu buldu. Cinsiyet girdisi çıkarıldığında bu sayı 174'e yükseldi. Aynı deneyde kaçırılan yüksek gelirli erkek sayısı 1.701'den 2.005'e çıktı. Böylece FNR farkı 39,45'ten 8,93 yüzde puana inerken toplam kaçırılan kişi sayısı 2.242'den 2.421'e yükseldi. Meslek ve çalışma saati gibi girdiler cinsiyetle ilişkili olabileceği için gruplar arasında hâlâ fark görülebilir. Bu deney farkın nedenini tek başına göstermez.
 
+Yanlış pozitiflerde de iki grup farklı yönlerde değişti. Geliri sınırı aşmadığı hâlde yüksek gelirli sayılan kadınların sayısı 51’den 313’e çıktı. Erkeklerde bu sayı 844’ten 590’a indi. Genel toplam yalnızca 8 kişi arttı. Bu küçük değişim, gruplardaki büyük değişimleri tek başına göstermiyor.
+
 ![Gruplara göre hata oranları](outputs/hata_oranlari.png)
 
 [Metrikler](outputs/metrikler.csv) oranları 0–1 aralığında, [karşılaştırma dosyası](outputs/karsilastirma.csv) farkları yüzde puan olarak gösterir.
 
-Eşiği değiştirmek için `.\.venv\Scripts\python.exe main.py --esik 0.7` çalıştırılır. 0,50 dışındaki denemeler `.cache/deneme/` klasörüne yazılır.
+Eşiği değiştirmek için `.\.venv\Scripts\python.exe main.py --esik 0.7` çalıştırılır. 0,50 dışındaki denemeler `.cache/deneme/` klasörüne yazılır. Yeni deneme bu klasördeki önceki sonuçları değiştirir. 0,70 eşiğinde ilk modelin yanlış negatif sayısı 2.242’den 3.172’ye yükselirken yanlış pozitif sayısı 895’ten 225’e düşer.
 
 ## Yaş gruplarında sonuçlar
 
@@ -107,6 +112,7 @@ Bob Jinyuan Chen ve Sebastian Binnewies, [Beyond Surface Fairness](https://arxiv
 
 ## Sınırlılıklar
 
+- Oranlar tek bir test kümesinden hesaplandı. Özellikle 17–29 yaş grubunda FNR yalnızca 235 yüksek gelirli kişiye dayanıyor. Güven aralığı hesaplanmadı.
 - 1994 ABD verileri günümüz Türkiye'sindeki gelir dağılımını temsil etmez.
 - Cinsiyet analizi kaynaktaki iki kategoriyle sınırlıdır. Yüksek gelirli örnek sayıları gruplarda farklıdır.
 - Veri setinde kredi geri ödemesi bilgisi yoktur. Sonuçlar kredi onayı amacıyla kullanılamaz.
