@@ -1,6 +1,12 @@
-# FairLens | Gelir tahmininde grup bazlı hata analizi
+# FairLens | Gelir tahmininde cinsiyet ve yaş farkları
 
 Bir finans uygulamasının yıllık gelir aralığı tahminlerini denetliyorum. Yıllık geliri 50.000 doları aşan kişileri model hangi grupta daha sık gözden kaçırıyor? Cinsiyet bilgisini girdilerden çıkarınca bu fark nasıl değişiyor?
+
+0,50 karar eşiğinde cinsiyet girdisini çıkarmak, kadın ve erkeklerin yüksek geliri kaçırma oranları arasındaki farkı **39,45’ten 8,93 yüzde puana** indirdi. Aynı değişiklikte kaçırılan kişi sayısı **179 arttı**.
+
+![FairLens paneli, 0,50 karar eşiğinde iki modelin karşılaştırması](docs/panel.png)
+
+[Kurulum](#windows-üzerinde-kurulum) · [Cinsiyet sonuçları](outputs/metrikler.csv) · [Yaş sonuçları](outputs/yas_metrikleri.csv) · [KVKK tablosu](outputs/kvkk_riskleri.csv)
 
 ## Veri
 
@@ -34,9 +40,14 @@ Proje klasöründe bağımlılıkları kurduktan sonra paneli başlatın.
 .\.venv\Scripts\python.exe -m streamlit run panel.py --server.address 127.0.0.1
 ```
 
-Tarayıcıda [yerel paneli](http://127.0.0.1:8501) açın. Okların solunda cinsiyet girdisini kullanan modelin, sağında bu girdiyi çıkaran modelin sonuçları yer alır. Eşiği 0,50’den 0,70’e taşıyıp “Grup bazında sonuçlar” tablosunda kaçırılan kişi sayısını ve yanlış pozitifleri karşılaştırın.
+Tarayıcıda [yerel paneli](http://127.0.0.1:8501) açın. Okların solunda cinsiyet girdisini kullanan modelin, sağında bu girdiyi çıkaran modelin sonuçları yer alır. Eşiği 0,50’den 0,70’e taşıyıp “Sonuç tablosu” sekmesinde kaçırılan kişi sayısını ve yanlış pozitifleri karşılaştırın.
 
 Panel eşik değiştiğinde aynı tahmin olasılıklarını kullanır. Sonuçları yalnızca ekranda gösterir. Sunucuyu durdurmak için terminalde Ctrl+C tuşlarına basın.
+
+- **Gruplama** seçeneğiyle cinsiyet ve yaş arasında geçiş yapın. Her iki görünümde de aynı iki model karşılaştırılır.
+- **Karşılaştırma** sekmesinde kaçırma oranı, yanlış pozitif oranı veya doğruluğu seçin. Çubuğun üzerine gelince kişi sayıları görünür. Sağdaki fark, cinsiyet hariç modelin oranından cinsiyet dahil modelin oranı çıkarılarak hesaplanır.
+- **Hata matrisleri** sekmesinde test grubunu seçin. Satırlar gerçek sınıfı, sütunlar tahmini gösterir. TN ve TP doğru tahminleri, FP yanlış yüksek gelir tahminlerini, FN kaçırılan yüksek gelirlileri sayar.
+- **CSV indir** seçili gruplamanın genel ve grup bazlı sonuçlarını seçili eşikte indirir. Dosyada iki modelin tüm ölçüleri bulunur. Grafik ölçüsü ve matris filtresi dosya kapsamını değiştirmez.
 
 ## Deney
 
@@ -58,6 +69,21 @@ Her iki model de aynı 16.281 test kaydında 0,50 eşiğiyle değerlendirildi. Y
 [Metrikler](outputs/metrikler.csv) oranları 0–1 aralığında, [karşılaştırma dosyası](outputs/karsilastirma.csv) farkları yüzde puan olarak gösterir.
 
 Eşiği değiştirmek için `.\.venv\Scripts\python.exe main.py --esik 0.7` çalıştırılır. 0,50 dışındaki denemeler `.cache/deneme/` klasörüne yazılır.
+
+## Yaş gruplarında sonuçlar
+
+İki modelde de yaş girdi olarak kullanıldı. Aşağıdaki dört aralığı test sonuçlarını ayrı ayrı incelemek için seçtim. Her kayıt tek bir yaş aralığına girer. Kaçırma oranının paydası o yaş grubundaki yüksek gelirli kişi sayısıdır.
+
+| Yaş | Test kaydı | Yüksek gelirli | FNR (cinsiyet dahil) | FNR (cinsiyet hariç) |
+|---|---:|---:|---:|---:|
+| 17–29 | 4.804 | 235 | %89,79 | %93,62 |
+| 30–44 | 6.198 | 1.841 | %67,08 | %73,33 |
+| 45–59 | 3.868 | 1.437 | %46,97 | %50,17 |
+| 60+ | 1.411 | 333 | %36,34 | %39,04 |
+
+Cinsiyet girdisini kullanan model 17–29 yaş grubunda %94,63 doğruluğa ulaştı ancak yüksek gelirli 235 kişinin 211’ini kaçırdı. Cinsiyet çıkarılınca bu sayı 220’ye yükseldi. En yüksek ve en düşük yaş grubu FNR değerleri arasındaki fark 53,45’ten 54,58 yüzde puana çıktı. Farklar yuvarlamadan önce hesaplandı. Sonuçlar seçilen yaş sınırlarına bağlıdır.
+
+[Yaş grubu metrikleri](outputs/yas_metrikleri.csv) iki model için doğruluk, hata oranı, precision, recall, F1, FNR, FPR ve hata matrisi sayılarını içerir. Genel satırlar bütün test kümesini özetler.
 
 ## KVKK risk değerlendirmesi
 

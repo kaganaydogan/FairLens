@@ -70,12 +70,21 @@ def modelleri_egit(egitim, test):
     }
 
 
-def degerlendir(test, olasiliklar, esik):
-    gruplar = {
-        "Genel": test.index,
+def grup_indeksleri(test, yas):
+    if yas:
+        aralik = pd.cut(test["yas"], [16, 29, 44, 59, float("inf")],
+                         labels=["17–29", "30–44", "45–59", "60+"])
+        if aralik.isna().any():
+            raise ValueError("Yaş bilgisi eksik veya 17 yaşın altında.")
+        return {ad: test.index[aralik == ad] for ad in aralik.cat.categories}
+    return {
         "Kadın": test.index[test["cinsiyet"] == "Female"],
         "Erkek": test.index[test["cinsiyet"] == "Male"]
     }
+
+
+def degerlendir(test, olasiliklar, esik, yas=False):
+    gruplar = {"Genel": test.index, **grup_indeksleri(test, yas)}
     satirlar = []
     for ad, olasilik in olasiliklar.items():
         tahmin = pd.Series(olasilik >= esik, index=test.index)
@@ -140,16 +149,20 @@ def main():
     with ZipFile(yol) as arsiv:
         egitim = veri_oku(arsiv, "adult.data")
         test = veri_oku(arsiv, "adult.test")
-    sonuc = analiz(egitim, test, args.esik)
+    olasiliklar = modelleri_egit(egitim, test)
+    sonuc = degerlendir(test, olasiliklar, args.esik)
+    yaslar = degerlendir(test, olasiliklar, args.esik, yas=True)
     klasor = CIKTI if args.esik == 0.5 else KOK / ".cache" / "deneme"
     klasor.mkdir(parents=True, exist_ok=True)
     sonuc.to_csv(klasor / "metrikler.csv", index=False, float_format="%.8f", na_rep="NA")
+    yaslar.to_csv(klasor / "yas_metrikleri.csv", index=False, float_format="%.8f", na_rep="NA")
     fark = karsilastir(sonuc)
     fark.to_csv(klasor / "karsilastirma.csv", index=False, float_format="%.4f")
     grafik_ciz(sonuc, klasor)
     print(f"Eğitim {len(egitim)} | Test {len(test)} | Eşik {args.esik}")
     print(sonuc[["model", "grup", "n", "accuracy", "F1", "FNR", "FPR"]].round(4).to_string(index=False))
     print(fark.round(2).to_string(index=False))
+    print(yaslar[["model", "grup", "n", "pozitif", "FN", "accuracy", "FNR", "FPR"]].round(4).to_string(index=False))
     print("Çıktılar", klasor.relative_to(KOK))
 
 

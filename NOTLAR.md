@@ -9,3 +9,7 @@ Eşiği 0,50'den 0,70'e çıkardığımda cinsiyet bilgisini kullanan modelde ya
 ## 20 Aralık 2026
 
 Panelde eşiği her değiştirdiğimde modelleri yeniden eğitmemek için eğitim ve değerlendirme adımlarını ayırdım. Aynı olasılıklara 0,70 eşiğini uyguladığımda cinsiyet dahil model 3.172, cinsiyet hariç model 3.357 yüksek gelirli kişiyi kaçırdı. Eşiği tekrar 0,50 yaptığımda ilk tablodaki tüm değerlerin geri geldiğini otomatik testle kontrol ettim. Eşik 1,00 olduğunda iki model de 3.846 yüksek gelirli kişinin tamamını kaçırdı. Bu örnekte gruplar arasındaki fark sıfır olsa da model yüksek gelirli kimseyi bulamadı.
+
+## 21 Aralık 2026
+
+İki modelin olasılıklarını yaş gruplarına göre de değerlendirdim. İlk grafik denemesinde kadınların kaçırma oranı %0,92 görünüyordu. Etikete yüzde işareti eklerken oranı 100 ile çarpmayı atlamıştım. Düzelttikten sonra 541 / 590 oranının %91,69 göründüğünü test ettim. Panelden indirdiğim 0,50 yaş ve 0,70 cinsiyet sonuçlarını aynı eşikteki komut satırı çıktılarıyla karşılaştırdım. İki dosyanın da satırları ve değerleri eşleşti.
