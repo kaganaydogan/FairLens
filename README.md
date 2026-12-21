@@ -1,12 +1,12 @@
 # FairLens | Gelir tahmininde grup bazlı hata analizi
 
-Yıllık geliri 50.000 doları aşan kişileri model hangi grupta daha sık gözden kaçırıyor? Cinsiyet bilgisini girdilerden çıkarınca bu fark nasıl değişiyor?
+Bir finans uygulamasının yıllık gelir aralığı tahminlerini denetliyorum. Yıllık geliri 50.000 doları aşan kişileri model hangi grupta daha sık gözden kaçırıyor? Cinsiyet bilgisini girdilerden çıkarınca bu fark nasıl değişiyor?
 
 ## Veri
 
 [UCI Adult](https://archive.ics.uci.edu/dataset/2/adult) · Becker ve Kohavi · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Erişim 15 Aralık 2026
 
-[Arşivi indir](https://archive.ics.uci.edu/static/public/2/adult.zip) ve açmadan `data/adult.zip` olarak kaydet. Ham kayıtlar yerelde kalır. Program UCI'nin eğitim ve test dosyalarını ayrı okur.
+Proje klasöründe `data` klasörünü oluşturun. [Arşivi indirin](https://archive.ics.uci.edu/static/public/2/adult.zip) ve açmadan `data/adult.zip` olarak kaydedin. Ham kayıtlar yerelde kalır. Program UCI'nin eğitim ve test dosyalarını ayrı okur.
 
 ## Windows üzerinde kurulum
 
@@ -17,7 +17,9 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Ortam hazırsa yalnızca aşağıdaki komutlar yeterli. Veri arşivi indirildikten sonra internet gerekmez.
+`py` komutu bulunamazsa ilk satırda `py -3.12` yerine Python 3.12 yorumlayıcısının tam yolunu PowerShell çağrı işleciyle kullanın (`& "C:\Python312\python.exe" -m venv .venv` örneğindeki yolu kendi kurulumunuza göre değiştirin).
+
+Paketler kurulduktan ve veri arşivi indirildikten sonra aşağıdaki komutlar çevrimdışı çalışır.
 
 ```powershell
 .\.venv\Scripts\python.exe main.py
@@ -69,7 +71,13 @@ Değerlendirmede kişisel veri tanımı, amaçla sınırlılık, özel nitelikli
 
 Chen ve Binnewies, üretken dil modellerinde cinsiyet önyargısını incelerken genel puandaki iyileşmenin bazı özelliklere ilişkin kalıpyargıları gizleyebildiğini gösterdi. FairLens’te benzer bir ölçüm sorununu iki grubun hata oranlarında görebiliriz. 0,50 eşiğinde cinsiyet girdisi çıkarılınca kadınlarda kaçırma oranı %91,69’dan %70,51’e indi, erkeklerde ise %52,24’ten %61,58’e çıktı. Yalnızca gruplar arasındaki farkın küçüldüğünü söyleseydik erkeklerdeki artışı gözden kaçırırdık. Bu yüzden panelde iki grubun oranlarıyla birlikte toplam kaçırılan kişi sayısını da gösteriyoruz.
 
-Bob Jinyuan Chen ve Sebastian Binnewies, [Beyond Surface Fairness](https://arxiv.org/abs/2612.10697), arXiv ön baskısı, 7 Aralık 2026.
+Bob Jinyuan Chen ve Sebastian Binnewies, [Beyond Surface Fairness](https://arxiv.org/abs/2612.10697), arXiv ön baskısı, 7 Aralık 2026. Erişim 21 Aralık 2026.
+
+## Kaynaklara erişim
+
+- UCI veri arşivi ve 6698 sayılı Kanun metni 21 Aralık 2026'da kontrol edildi.
+- Kurul kararı ve 6. madde değişikliğine ilişkin Kurum açıklaması 15 Aralık 2026'da incelendi.
+- [scikit-learn lojistik regresyon belgeleri](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) ve [Streamlit eşik kaydırıcısı](https://docs.streamlit.io/develop/api-reference/widgets/st.slider) için erişim tarihi 21 Aralık 2026.
 
 ## Sınırlılıklar
 
