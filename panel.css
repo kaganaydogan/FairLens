@@ -32,6 +32,26 @@
 .st-key-results {background:white; border:1px solid #dce3eb; border-radius:14px; padding:4px 22px 16px}
 .stTabs [role=tablist] {gap:26px}
 .stTabs [role=tab] {height:46px}
+/* Panel yÃ¼zeyleri sistem temasÄ±ndan baÄŸÄ±msÄ±z olarak aÃ§Ä±k kalÄ±r. */
+.st-key-filters label p,
+.st-key-results label p,
+.st-key-results [role=tab] p {color:#253e54}
+.st-key-filters [data-testid=stSliderThumbValue],
+.st-key-group label:has(input:checked) p,
+.st-key-results [role=tab]:is([aria-selected=true], :hover) p,
+.st-key-results label:has(input:checked) p {color:#07685f; font-weight:650}
+.st-key-filters [data-testid=stSliderTickBar] {color:#526578}
+.st-key-filters [data-testid=stSliderThumbValue] {background:#f4f6f8}
+.st-key-filters [data-baseweb=slider] div:has(>[role=slider]) + div {background:#bbcbd6}
+.st-key-filters [role=slider],
+.st-key-results [data-baseweb=tab-highlight],
+.st-key-results [role=radiogroup] label:has(input:checked)>div:first-child {background:#08776f}
+.st-key-results [data-baseweb=tab-border] {background:#dce3eb}
+.st-key-results [role=radiogroup] label:not(:has(input:checked))>div:first-child {background:#65788b}
+.st-key-results [role=radiogroup] label>div:first-child>div {background:white}
+.st-key-results [role=radiogroup] label:focus-within {outline:2px solid #08776f; outline-offset:3px}
+.st-key-results [data-baseweb=select]>div {background:#eef3f7; border-color:#bccbd6}
+.st-key-results [data-baseweb=select] :is(div, input, svg) {color:#172b40; fill:currentColor}
 .stTabs [role=tab] p {font-weight:600}
 .legend {display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .dot {display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
@@ -67,7 +87,6 @@
 .st-key-group [role=radiogroup] label:first-child {min-width:86px}
 .st-key-group [role=radiogroup] label p {white-space:nowrap}
 .st-key-results [data-testid=stVegaLiteChart] {background:white}
-.st-key-results [data-testid=stCaptionContainer] p {color:#526578}
 @media (min-width:781px) and (max-width:1000px) {
  .st-key-filters [data-testid=stHorizontalBlock] {flex-wrap:wrap}
  .st-key-filters [data-testid=stColumn]:first-child {min-width:100%}
@@ -79,8 +98,8 @@
  .measure span {font-size:12px}
 }
 
-.st-key-results [data-testid="stCaptionContainer"] p {color:#526578!important}
-.st-key-results [data-testid="stCaptionContainer"] {line-height:1.45}
+.st-key-results [data-testid="stCaptionContainer"] p {color:#40576c!important; opacity:1}
+.st-key-results [data-testid="stCaptionContainer"] {line-height:1.45; opacity:1}
 
 @media(max-width:780px){
 
